@@ -8,7 +8,7 @@ Phần này viết theo tài liệu của Docker, n8n và Claude Code ngày 08/1
 - Hộp hỏi quyền (UAC) "Do you want to allow this app to make changes to your device?" chỉ người dùng bấm được. Mỗi lần lệnh cài cần quyền admin, báo người dùng bấm Yes.
 - Docker Desktop cần WSL 2 và ảo hoá phần cứng (Virtualization) đang bật.
 - Cài WSL hoặc Docker xong thường phải khởi động lại máy. Phiên Claude mất sau khi khởi động lại. Ghi `TIEN-DO.md` trước, rồi dặn người dùng: "Bật lại máy, mở folder này trong app, gõ: tiếp tục cài".
-- Bộ `n8n-skills` có hook viết bằng bash. Máy cần Git for Windows (có Git Bash) để hook chạy. Thiếu Git Bash thì skill vẫn đọc được, nhưng mất bước kiểm workflow tự động.
+- Máy cần Git for Windows (có Git Bash và lệnh `sh`). File `.mcp.json` gọi `sh n8n/mcp-headers.sh` để nối `n8n-local`, và bộ `n8n-skills` có hook viết bằng bash. Thiếu lệnh `sh` thì Claude không nối được `n8n-local`. Cài Git for Windows trước bước nối MCP, rồi mở lại app. Nếu app vẫn báo không thấy `sh`, ghi lỗi vào `BAI-HOC.md`.
 - Tường lửa có thể hỏi quyền cho Docker. Người dùng bấm Allow cho mạng riêng (Private).
 - Tên user có dấu hoặc khoảng trắng: dữ liệu n8n nằm trong Docker volume nên không bị ảnh hưởng. Không đổi `n8n/compose.yml` sang thư mục trong user.
 
@@ -57,7 +57,7 @@ winget install -e --id Docker.DockerDesktop --accept-package-agreements --accept
 
 - Mở phiên PowerShell mới mà vẫn không thấy lệnh `docker`: nhờ người dùng mở phiên mới trong app.
 
-## Cài Git for Windows (cho hook của n8n-skills)
+## Cài Git for Windows (cho đường nối n8n-local và hook của n8n-skills)
 
 ```powershell
 winget install -e --id Git.Git --accept-package-agreements --accept-source-agreements
